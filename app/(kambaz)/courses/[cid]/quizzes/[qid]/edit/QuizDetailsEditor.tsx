@@ -1,27 +1,16 @@
 "use client"
 
-import Link from "next/link";
-import { useParams, useRouter} from "next/navigation";
+import { useRouter} from "next/navigation";
 import { useState } from "react"; 
 import { Quiz, useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineCalendarMonth } from "react-icons/md";
 
-export default function QuizDetailsEditor({quiz} : {quiz: Quiz}) {
+export default function QuizDetailsEditor({quiz, form, setForm} : {
+  quiz: Quiz, 
+  form: Quiz
+  setForm: (quiz: Quiz) => void}) {
   const router = useRouter(); 
-  const { updateQuiz } = useQuizzesStore();
-  const [form, setForm] = useState(quiz);
-  const save = () => {
-    updateQuiz(form); 
-    router.push(`/courses/${quiz.course}/quizzes/${quiz._id}`);
-  } 
-  const saveAndPublish = () => {
-    updateQuiz({...form, published: true});
-    router.push(`/courses/${quiz.course}/quizzes`);
-  }
-  const cancel = () => {
-    router.push(`/courses/${quiz.course}/quizzes`);
-  } 
   return (
     <div id="wd-quiz-details-editor">
       <input 
@@ -116,7 +105,7 @@ export default function QuizDetailsEditor({quiz} : {quiz: Quiz}) {
                 id="wd-points"
                 type="number" 
                 min={0}
-                value={form.points ?? ""}
+                value={form.points ?? 0}
                 className="w-[70px] px-2 py-2 border rounded-xs border-gray-300"
                 onChange={(e) => setForm({ ...form, points: parseInt(e.target.value)})}
                 
@@ -243,24 +232,6 @@ export default function QuizDetailsEditor({quiz} : {quiz: Quiz}) {
             </div>
           </div>
         </div>
-      </div>
-      <div>
-        <button 
-          type="button" 
-          id="wd-cancel" 
-          onClick={cancel}
-          className="rounded border px-3 py-2 border-gray-300 bg-gray-100 text-black no-underline"
-        >
-          Cancel
-        </button>
-        <button 
-          type="button" 
-          id="wd-save" 
-          onClick={save}
-          className="rounded border px-3 py-2 ms-2 border-red-700 bg-red-700 text-white no-underline"
-        >
-          Save
-        </button>
       </div>
     </div>
   );

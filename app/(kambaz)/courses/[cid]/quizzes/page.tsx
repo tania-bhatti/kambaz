@@ -15,6 +15,7 @@ export default function Quizzes() {
   const { currentUser } = useAccountContext(); 
   const isFaculty = currentUser?.role === "FACULTY"; 
   const { cid } = useParams<{ cid: string }>(); 
+  const { addQuiz} = useQuizzesStore();
   const allQuizzes = useQuizzesStore((state) => state.quizzes); 
   const quizzes = allQuizzes.filter((q) => q.course === cid); 
   const sortedQuizzes = quizzes.toSorted((a, b) => {
@@ -36,12 +37,16 @@ export default function Quizzes() {
           />
         </div>
         {/* {isFaculty && ( */}
+          {/* need to add quiz */}
           <div className="flex gap-2">
             <button 
               id="wd-add-quiz"
               type="button"
               className="inline-flex items-center gap-1 rounded border border-red-900 px-3 py-1.5 text-sm bg-red-700 text-white cursor-pointer"
-              onClick={() => router.push(`/courses/${cid}/quizzes/new`)}
+              onClick={() => {
+                const id = addQuiz({title: "New Quiz", course: cid}); 
+                router.push(`/courses/${cid}/quizzes/${id}/edit`);
+              }}
             >
               <GoPlus className="size-5"/> Quiz
             </button> 

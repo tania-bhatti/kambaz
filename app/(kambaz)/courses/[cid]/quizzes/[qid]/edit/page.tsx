@@ -1,17 +1,27 @@
 "use client" 
 
 import { useParams, useRouter} from "next/navigation";
-import { useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
+import { Quiz, useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
 import QuizDetailsEditor from "./QuizDetailsEditor";
 import { MdBlock } from "react-icons/md";
 import { IoIosCheckmarkCircle } from "react-icons/io";
-
+import QuizQuestionsEditor from "./QuizQuestionsEditor";
+import { useState } from "react";
+// Need to add points from the quiz editor and questions 
 export default function QuizEditor() {
   const { cid, qid } = useParams<{ cid: string, qid: string}>();
   const router = useRouter(); 
   const { quizzes, addQuiz, updateQuiz } = useQuizzesStore(); 
   const quiz = quizzes.find((q) => q._id === qid); 
+  const [openQuizDetails, setOpenQuizDetails] = useState(true);
+  const [openQuizQuestions, setOpenQuizQuestions] = useState(false);
+  const [form, setForm] = useState(quiz as Quiz);
   if (!quiz) return <div>Quiz not found</div>;
+  const save = () => {
+    updateQuiz(form);
+    router.push(`/courses/${cid}/quizzes/${qid}`);
+  };
+  const cancel = () => router.push(`/courses/${cid}/quizzes`);
   return (
     <div className="w-[600px] mt-5 ms-5">
       <div className="flex items-center justify-end gap-4 mb-3">
@@ -29,7 +39,54 @@ export default function QuizEditor() {
         }
       </div>
       <hr />
-      <QuizDetailsEditor quiz={quiz} />
+      <div className="flex border-b border-gray-300 mb-5">
+        <button
+          id="wd-quiz-details"
+          type="button"
+          className={`px-3 py-2 ${openQuizDetails ? "relative z-10 -mb-px bg-white border rounded-xs border-gray-300 border-b-white" : "bg-white border border-transparent text-red-700"}`}
+          onClick={() => {
+            setOpenQuizDetails(true); 
+            setOpenQuizQuestions(false);
+          }}
+        >
+          Details 
+        </button>
+        <button
+          id="wd-quiz-questions"
+          type="button"
+          className={`px-3 py-2 ${openQuizQuestions ? "relative z-10 -mb-px bg-white border rounded-xs border-gray-300 border-b-white" : "bg-white border border-transparent text-red-700"}`}
+          onClick={() => {
+            setOpenQuizDetails(false); 
+            setOpenQuizQuestions(true);
+          }}
+        >
+          Questions
+        </button>
+      </div>
+      {openQuizDetails && 
+        <QuizDetailsEditor quiz={quiz} form={form} setForm={setForm}/>
+      }
+      {openQuizQuestions && 
+        <QuizQuestionsEditor form={form} setForm={setForm}/>
+      }
+      <div>
+        <button 
+          type="button" 
+          id="wd-cancel" 
+          onClick={cancel}
+          className="rounded border px-3 py-2 border-gray-300 bg-gray-100 text-black no-underline"
+        >
+          Cancel
+        </button>
+        <button 
+          type="button" 
+          id="wd-save" 
+          onClick={save}
+          className="rounded border px-3 py-2 ms-2 border-red-700 bg-red-700 text-white no-underline"
+        >
+          Save
+        </button>
+      </div>
     </div>
   );
 }
