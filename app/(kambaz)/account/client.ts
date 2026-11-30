@@ -23,6 +23,10 @@ export const updateUser = async (user: { _id: string }) => {
   );
   return response.data;
 };
+export const findAllUsers = async () => {
+  const response = await axiosWithCredentials.get(USERS_API);
+  return response.data;
+};
 export const profile = async () => {
   const response = await axiosWithCredentials.get(
     `${USERS_API}/profile`,
