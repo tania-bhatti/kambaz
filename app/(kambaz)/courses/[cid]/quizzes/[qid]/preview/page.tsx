@@ -18,9 +18,9 @@ export default function QuizPreview() {
   const [submitted, setSubmitted] = useState(false); 
   if (!quiz) return <div>Quiz not found</div>;
   const startedDate = new Date(); 
-  const score = quiz.questions.reduce((total, question) => {
+  const score = (quiz.questions ?? []).reduce((total, question) => {
     if (isCorrect(question, answers[question._id])) {
-      total + question.points;
+      total += question.points;
     }
     return total;
   }, 0);
@@ -34,6 +34,9 @@ export default function QuizPreview() {
       <p>Started: {dateToString(startedDate)}</p>
       <h2>Quiz Instructions</h2>
       <p>{quiz.description}</p>
+      {submitted ? (
+      <h3>Score for this quiz: {score}</h3>
+      ) : (<></>)}
       <hr className="w-[700px] mr-auto ml-0 mb-8"/>
       {(quiz.questions ?? []).map((question, i) => (
         <PreviewItem 
@@ -48,16 +51,19 @@ export default function QuizPreview() {
           }
         />
       ))}
-      <div className="border border-gray-400 flex items-center gap-2 px-2 mb-10 w-[700px] justify-end">
-        {/* need to add save at time */}
-        <p>Quiz saved at </p>
-        <button 
-          id="wd-submit"
-          className="bg-gray-50 border border-gray-300 rounded-xs text-sm text-gray-700 px-4 py-2 cursor-pointer"
-        >
-          Submit Quiz
-        </button>
-      </div>
+      {submitted === false ? (
+        <div className="border border-gray-400 flex items-center gap-2 px-2 py-3 mb-10 w-[700px] justify-end">
+          {/* need to add save at time */}
+          {/* <p>Quiz saved at </p>  */}
+          <button 
+            id="wd-submit"
+            className="bg-gray-50 border border-gray-300 rounded-xs text-sm text-gray-700 px-4 py-2 cursor-pointer"
+            onClick={() => setSubmitted(true)}
+          >
+            Submit Quiz
+          </button>
+        </div>
+      ) : (<></>)}
       <button
         id="wd-edit-quiz"
         className="text-left w-[700px] bg-gray-50 border border-gray-300 rounded-xs text-sm text-gray-700 px-4 py-2 cursor-pointer"

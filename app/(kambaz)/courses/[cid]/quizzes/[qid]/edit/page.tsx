@@ -7,6 +7,7 @@ import { MdBlock } from "react-icons/md";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import QuizQuestionsEditor from "./QuizQuestionsEditor";
 import { useState } from "react";
+import { totalPoints } from "@/app/(kambaz)/utils/points";
 // Need to add points from the quiz editor and questions 
 export default function QuizEditor() {
   const { cid, qid } = useParams<{ cid: string, qid: string}>();
@@ -17,15 +18,17 @@ export default function QuizEditor() {
   const [openQuizQuestions, setOpenQuizQuestions] = useState(false);
   const [form, setForm] = useState(quiz as Quiz);
   if (!quiz) return <div>Quiz not found</div>;
+  const points = totalPoints(form.questions);
   const save = () => {
     updateQuiz(form);
     router.push(`/courses/${cid}/quizzes/${qid}`);
   };
   const cancel = () => router.push(`/courses/${cid}/quizzes`);
+  
   return (
     <div className="w-[600px] mt-5 ms-5">
       <div className="flex items-center justify-end gap-4 mb-3">
-        <span className="text-lg text-gray-700">Points {quiz.points}</span>
+        <span className="text-lg text-gray-700">Points {points}</span>
 
         {quiz.published
           ? <div className="flex items-center gap-1 text-green-700 font-semibold">

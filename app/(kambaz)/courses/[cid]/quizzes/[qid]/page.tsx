@@ -5,6 +5,7 @@ import { useAccountContext } from "@/app/(kambaz)/account/AccountContext";
 import { useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
 import dateToString from "../date";
 import { FaPencilAlt } from "react-icons/fa";
+import { totalPoints } from "@/app/(kambaz)/utils/points";
 
 function DetailRow({ label, value }: { label: string, value: string | number }) {
   return (
@@ -35,7 +36,7 @@ export default function QuizDetails() {
   const availableDate = new Date(quiz.available); 
   const dueDate = new Date(quiz.due); 
   const untilDate = new Date(quiz.until); 
-
+  const points = totalPoints(quiz.questions);
   return (
     <div>
       <h1>{quiz.title}</h1> 
@@ -44,7 +45,7 @@ export default function QuizDetails() {
       <>
         <dl className="grid grid-cols-[max-content_1fr] gap-x-0 gap-y-2">
           <DetailRow label="Quiz Type" value={quiz.quizType} />
-          <DetailRow label="Points" value={quiz.points} />
+          <DetailRow label="Points" value={points} />
           <DetailRow label="Assignment Group" value={quiz.assignmentGroup} />
           <DetailRow label="Shuffle Answers" value={boolToHtml(quiz.shuffleAnswers)} />
           <DetailRow label="Time Limit" value={quiz.timeLimit + " Minutes"} />

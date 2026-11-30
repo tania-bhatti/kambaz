@@ -5,11 +5,14 @@ import { useState } from "react";
 import { Quiz, useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineCalendarMonth } from "react-icons/md";
+import { totalPoints } from "@/app/(kambaz)/utils/points";
 
 export default function QuizDetailsEditor({quiz, form, setForm} : {
   quiz: Quiz, 
   form: Quiz
-  setForm: (quiz: Quiz) => void}) {
+  setForm: (quiz: Quiz) => void}) 
+{
+  const points = totalPoints(form.questions);
   const router = useRouter(); 
   return (
     <div id="wd-quiz-details-editor">
@@ -100,7 +103,7 @@ export default function QuizDetailsEditor({quiz, form, setForm} : {
               />
               <label className="wd-time-limit ms-1">Minutes</label> 
             </div>
-            <div className="mt-2">
+            {/* <div className="mt-2">
               <input 
                 id="wd-points"
                 type="number" 
@@ -111,7 +114,7 @@ export default function QuizDetailsEditor({quiz, form, setForm} : {
                 
               />
               <label className="wd-time-limit ms-1">Points</label> 
-            </div>
+            </div> */}
             <div className="mt-2">
               <input
                 id="wd-access-code"

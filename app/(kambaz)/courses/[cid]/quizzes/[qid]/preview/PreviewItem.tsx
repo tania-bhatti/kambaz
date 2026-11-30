@@ -10,11 +10,16 @@ export default function PreviewItem({ question, num, answer, submitted, correct,
   correct: boolean; 
   onChange: (answer: string | boolean) => void 
 }) {
+  const green = submitted && correct; 
+  const red = submitted && !correct;
+
+  const border = green ? "border-green-500" : red ? "border-red-500" : "border-gray-400";
+  const background = green ? "bg-green-100" : red ? "bg-red-100" : "bg-gray-100";
   return (
     <div className="flex mb-15">
       <CgPentagonRight className="text-gray-400" size={40}/>
-      <div className="border border-gray-400 w-[550px]">
-        <div className="border-b border-gray-400 bg-gray-100 px-4 flex items-center w-[548px] h-[50px]">
+      <div className={`border ${border} w-[550px]`}>
+        <div className={`border-b border-gray-400 ${background} px-4 flex items-center w-[548px] h-[50px]`}>
           <h3>Question {num}</h3>
           <h3 className="ml-auto text-gray-500">{question.points} pts</h3>
         </div>
