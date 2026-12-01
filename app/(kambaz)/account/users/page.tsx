@@ -12,9 +12,64 @@ export default function Users() {
   useEffect(() => {
     fetchUsers();
   }, []);
+  const [role, setRole] = useState("");
+  const filterUsersByRole = async (role: string) => {
+    setRole(role);
+    if (role) {
+      const users = await client.findUsersByRole(role);
+      setUsers(users);
+    } else {
+      fetchUsers();
+    }
+  };
+  const [name, setName] = useState("");
+  const filterUsersByName = async (name: string) => {
+    setName(name);
+    if (name) {
+      const users = await client.findUsersByPartialName(name);
+      setUsers(users);
+    } else {
+      fetchUsers();
+    }
+  };
+  const createUser = async () => {
+    const user = await client.createUser({
+      firstName: "New",
+      lastName: `User ${users.length + 1}`,
+      username: `newuser${Date.now()}`,
+      password: "password123",
+      email: `email${users.length + 1}@neu.edu`,
+      section: "S101",
+      role: "STUDENT",
+    });
+    setUsers([...users, user]);
+  };
   return (
     <div>
       <h3>Users</h3>
+      <button 
+        className="bg-red-600 text-white px-3 py-2 me-2"
+        onClick={createUser}
+      >
+        + Users
+      </button>
+      <select
+        value={role}
+        onChange={(e) => filterUsersByRole(e.target.value)}
+        className="wd-select-role mb-2 me-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
+      >
+        <option value="">All Roles</option>
+        <option value="STUDENT">Students</option>
+        <option value="TA">Assistants</option>
+        <option value="FACULTY">Faculty</option>
+        <option value="ADMIN">Administrators</option>
+      </select>
+      <input
+        className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
+        placeholder="Search people"
+        value={name}
+        onChange={(e) => filterUsersByName(e.target.value)}
+      />
       <PeopleTable users={users} fetchUsers={fetchUsers} />
     </div>
   );
