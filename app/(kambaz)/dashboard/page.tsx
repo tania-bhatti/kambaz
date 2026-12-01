@@ -40,17 +40,15 @@ export default function Dashboard() {
     deleteCourse(courseId);
   };
   const onUpdateCourse = async () => {
-    const saved = await client.updateCourse(course);
-    updateCourse(saved);
+    await client.updateCourse(course);
+    updateCourse(course);
+  };
+  const load = async () => {
+    setCourses(await client.fetchAllCourses());
   };
   useEffect(() => {
-    if (!currentUser) return;
-    const load = async () => {
-      setCourses(await client.fetchAllCourses());
-      setEnrollments(await findMyEnrollments());
-    };
     load();
-  }, [currentUser]);
+  }, []);
   return (
     <div id="wd-dashboard">
       <h1 id="wd-dashboard-title" className="flex items-center justify-between">

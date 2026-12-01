@@ -28,11 +28,11 @@ type CoursesStore = {
 
 export const useCoursesStore = create<CoursesStore>((set) => ({
   courses: coursesJson,
-  setCourses: (courses) => set(() => ({ courses })),
+  setCourses: (courses) => set({ courses }),
   addCourse: (course) =>
-  set((state) => ({
-    courses: [...state.courses, course],
-  })),
+    set((state) => ({
+      courses: [...state.courses, course],
+    })),
   deleteCourse: (courseId) =>
     set((state) => ({
       courses: state.courses.filter((course) => course._id !== courseId),

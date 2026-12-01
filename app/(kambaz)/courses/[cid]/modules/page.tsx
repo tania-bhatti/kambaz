@@ -18,8 +18,8 @@ export default function Modules() {
   const updateModule = useModulesStore((state) => state.updateModule);
 
 
-  const onAddModule = async (module: {name: string; course: string }) => {
-    const created = await client.createModuleForCourse(cid, module);
+  const onAddModule = async (m: { name: string; course: string }) => {
+    const created = await client.createModuleForCourse(cid, m);
     addModule(created);
   };
 
@@ -29,17 +29,15 @@ export default function Modules() {
   };
 
   const onUpdateModule = async (module: CourseModule) => {
-    const saved = await client.updateModule(module);
-    updateModule(saved);
+    await client.updateModule(module);
+    updateModule(module);
   };
-
+  const load = async () => {
+    setModules(await client.findModulesForCourse(cid));
+  };
   useEffect(() => {
-    const load = async () => {
-      setModules(await client.findModulesForCourse(cid));
-    };
     load();
   }, [cid]);
-
   return (
     <div className="wd-modules">
 
