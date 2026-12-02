@@ -45,49 +45,19 @@ export type Quiz = {
 
 type QuizzesStore = {
   quizzes: Quiz[];
-  addQuiz: (quiz: Partial<Omit<Quiz, "_id">> & { title: string; course: string; quiz?: string }) => string;
+  addQuiz: (quiz: Quiz) => void;
   deleteQuiz: (quizId: string) => void; 
   updateQuiz: (quiz: Quiz) => void; 
   publishQuiz: (quizId: string) => void; 
-  // addQuestion: (quizId: string) => void; 
-  // updateQuestion: (quizId: string, question: Question) => void;
-  // deleteQuestion: (quizId: string, question: Question) => void;
+  setQuizzes: (quizzes: Quiz[]) => void,
 };
 
 export const useQuizzesStore = create<QuizzesStore>((set) => ({
   quizzes: quizzesJson as Quiz[], 
-  addQuiz: (quiz) => {
-    const id = crypto.randomUUID(); 
+  addQuiz: (quiz) => 
     set((state) => ({
-      quizzes: [
-        ...state.quizzes, 
-        {
-          _id: id,
-          points: 0,
-          numQuestions: 0,
-          available: today,
-          due: today,
-          until: today,
-          published: false,
-          description: "",
-          quizType: "Graded Quiz",
-          assignmentGroup: "Quizzes",
-          shuffleAnswers: true,
-          timeLimit: 20,
-          multipleAttempts: false,
-          howManyAttempts: 1,
-          showCorrectAnswers: "After due date",
-          accessCode: "",
-          oneQuestionAtATime: true,
-          webcamRequired: false,
-          lockQuestionsAfterAnswering: false, 
-          questions: [],
-          ...quiz,
-        },
-      ],
-    })); 
-    return id; 
-  }, 
+      quizzes: [...state.quizzes, quiz]
+    })), 
   deleteQuiz: (quizId) => 
     set((state) => ({
       quizzes: state.quizzes.filter((q) => q._id !== quizId),
@@ -100,34 +70,5 @@ export const useQuizzesStore = create<QuizzesStore>((set) => ({
     set((state) => ({
       quizzes: state.quizzes.map((q) => (q._id === quizId ? {...q, published: !q.published} : q)),
     })), 
-  // addQuestion: (quizId) => 
-  //   set((state) => ({
-  //     quizzes: state.quizzes.map((q) => 
-  //       q._id !== quizId ? q: {
-  //         ...q, 
-  //         questions: [...(q.questions ?? []), {
-  //           _id: crypto.randomUUID(), type: "MC", title: "New Question", points: 0, question: "", choices: [], answer: true, answers: [], editing: true, isNew: true,
-  //         }],
-  //       }),
-  //   })),
-  // updateQuestion: (quizId, question) => 
-  //   set((state) => ({
-  //     quizzes: state.quizzes.map((q) => 
-  //       q._id !== quizId ? q : {
-  //         ...q, 
-  //         questions: (q.questions ?? []).map((a) => 
-  //           a._id === question._id ? question : a
-  //         ),
-  //       }),
-  //   })),
-  // deleteQuestion: (quizId, question) => 
-  //   set((state) => ({
-  //     quizzes: state.quizzes.map((q) => 
-  //       q._id !== quizId ? q : {
-  //         ...q, 
-  //         questions: (q.questions ?? []).filter((a) => 
-  //           a._id !== question._id
-  //         ),
-  //       }),
-  //   })), 
+  setQuizzes: (quizzes) => set({ quizzes }),
 }));
