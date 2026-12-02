@@ -1,26 +1,39 @@
 "use client" 
 
 import { useParams, useRouter} from "next/navigation";
-import { Quiz, useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
 import QuizDetailsEditor from "./QuizDetailsEditor";
 import { MdBlock } from "react-icons/md";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import QuizQuestionsEditor from "./QuizQuestionsEditor";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { totalPoints } from "@/app/(kambaz)/utils/points";
-// Need to add points from the quiz editor and questions 
+import { findAllQuizzes, updateQuiz } from "../../client";
+import { Quiz } from "@/app/(kambaz)/store/quizzesStore";
+
 export default function QuizEditor() {
   const { cid, qid } = useParams<{ cid: string, qid: string}>();
+  const [quizzes, setQuizzes] = useState<Quiz[]>([]); 
+  const fetchQuizzes = async () => {
+    const quizzes = await findAllQuizzes(); 
+    setQuizzes(quizzes); 
+  }; 
+  useEffect(() => {
+    fetchQuizzes(); 
+  }, []);
   const router = useRouter(); 
-  const { quizzes, addQuiz, updateQuiz } = useQuizzesStore(); 
   const quiz = quizzes.find((q) => q._id === qid); 
+  useEffect(() => {
+    if (quiz) {
+      setForm(quiz); 
+    }
+  }, [quiz]);
   const [openQuizDetails, setOpenQuizDetails] = useState(true);
   const [openQuizQuestions, setOpenQuizQuestions] = useState(false);
-  const [form, setForm] = useState(quiz as Quiz);
-  if (!quiz) return <div>Quiz not found</div>;
+  const [form, setForm] = useState<Quiz | undefined>(undefined);
+  if (!quiz || !form) return <div>Quiz not found</div>;
   const points = totalPoints(form.questions);
-  const save = () => {
-    updateQuiz(form);
+  const save = async () => {
+    await updateQuiz(form);
     router.push(`/courses/${cid}/quizzes/${qid}`);
   };
   const cancel = () => router.push(`/courses/${cid}/quizzes`);

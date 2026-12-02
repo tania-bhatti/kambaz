@@ -1,4 +1,6 @@
-export default function dateToString(date: Date) {
+export default function dateToString(input?: Date | string | null) {
+  let date = input ? new Date(input) : new Date();
+  if (isNaN(date.getTime())) date = new Date();
   let rawHours = date.getHours(); 
   const rawMins = date.getMinutes(); 
   const ampm = rawHours < 12 ? "am" : "pm"; 

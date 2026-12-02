@@ -2,10 +2,12 @@
 
 import { useParams, useRouter} from "next/navigation";
 import { useAccountContext } from "@/app/(kambaz)/account/AccountContext";
-import { useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
 import dateToString from "../date";
 import { FaPencilAlt } from "react-icons/fa";
 import { totalPoints } from "@/app/(kambaz)/utils/points";
+import { useEffect, useState } from "react";
+import * as client from "../client";
+import { Quiz } from "@/app/(kambaz)/store/quizzesStore";
 
 function DetailRow({ label, value }: { label: string, value: string | number }) {
   return (
@@ -25,23 +27,33 @@ function StudentQuizDetails({ label, value }: { label: string, value: string | n
 }
 
 export default function QuizDetails() {
+  const [quizzes, setQuizzes] = useState<Quiz[]>([]);
   const { cid, qid } = useParams<{ cid: string, qid: string}>();
-  const quizzes = useQuizzesStore((state) => state.quizzes); 
   const quiz = quizzes.find((q) => q._id === qid); 
   const { currentUser } = useAccountContext(); 
   const isFaculty = currentUser?.role === "FACULTY"; 
   const router = useRouter();
   const boolToHtml = (b?: boolean) => b ? "Yes" : "No";
+  const fetchQuizzes = async () => {
+        const quizzes = await client.findAllQuizzes(); 
+        setQuizzes(quizzes); 
+      }; 
+    useEffect(() => {
+      fetchQuizzes(); 
+    }, []);
+
   if (!quiz) return <div>Quiz not found</div>;
   const availableDate = new Date(quiz.available); 
   const dueDate = new Date(quiz.due); 
   const untilDate = new Date(quiz.until); 
   const points = totalPoints(quiz.questions);
+  const current = new Date(); 
+  const isClosed = untilDate < current;
+  const isAvailable = availableDate > current; 
   return (
     <div>
       <h1>{quiz.title}</h1> 
-      {/* Should be {isFaculty}, remove ! when done */}
-      {!isFaculty ? (
+      {isFaculty ? (
       <>
         <dl className="grid grid-cols-[max-content_1fr] gap-x-0 gap-y-2">
           <DetailRow label="Quiz Type" value={quiz.quizType} />
@@ -125,9 +137,11 @@ export default function QuizDetails() {
         </div>
         <div className="w-[800px] flex justify-center">
            {/* button shouldnt appear if it's past the due date */}
-          <button className="bg-red-700 border border-red-800 rounded-xs text-sm text-white px-3 py-1 cursor-pointer">
-            Take the Quiz
-          </button>
+          {(isAvailable || !isClosed) && (
+            <button className="bg-red-700 border border-red-800 rounded-xs text-sm text-white px-3 py-1 cursor-pointer">
+              Take the Quiz
+            </button>
+          )}
         </div>
       </>
       )}

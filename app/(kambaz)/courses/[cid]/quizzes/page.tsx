@@ -6,17 +6,20 @@ import { IoMdMore } from "react-icons/io";
 import QuizItem from "./QuizItem";
 import { useParams, useRouter } from "next/navigation";
 import { useAccountContext } from "@/app/(kambaz)/account/AccountContext";
-import { useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import {  useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
+import * as client from "./client"
 
 export default function Quizzes() { 
+  const addQuiz = useQuizzesStore((state) => state.addQuiz);
+  const setQuizzes = useQuizzesStore((state) => state.setQuizzes)
+  const allQuizzes = useQuizzesStore((state) => state.quizzes);
   const [sortBy, setSortBy] = useState("none"); 
   const [menuOpen, setMenuOpen] = useState(false);
   const { currentUser } = useAccountContext(); 
   const isFaculty = currentUser?.role === "FACULTY"; 
+  const isAdministrator = currentUser?.role === "ADMINISTRATOR"; 
   const { cid } = useParams<{ cid: string }>(); 
-  const { addQuiz} = useQuizzesStore();
-  const allQuizzes = useQuizzesStore((state) => state.quizzes); 
   const quizzes = allQuizzes.filter((q) => q.course === cid); 
   const sortedQuizzes = quizzes.toSorted((a, b) => {
     if (sortBy === "title") return a.title.localeCompare(b.title); 
@@ -24,6 +27,18 @@ export default function Quizzes() {
     if (sortBy === "available") return a.available.localeCompare(b.available); 
     return 0;
   });
+  const onAddQuiz = async () => {
+    const newQuiz = await client.createQuiz({title: "New Quiz", course: cid}); 
+    addQuiz(newQuiz);
+    router.push(`/courses/${cid}/quizzes/${newQuiz._id}`);
+  }; 
+  const fetchQuizzes = async () => {
+      const quizzes = await client.findAllQuizzes(); 
+      setQuizzes(quizzes); 
+    }; 
+  useEffect(() => {
+    fetchQuizzes(); 
+  }, []);
   const router = useRouter(); 
   return (
     <div id="wd-quizzes">
@@ -36,17 +51,13 @@ export default function Quizzes() {
             className="rounded border py-1.5 pr-3 pl-9 text-sm"
           />
         </div>
-        {/* {isFaculty && ( */}
-          {/* need to add quiz */}
+        {(isFaculty || isAdministrator) && (
           <div className="flex gap-2">
             <button 
               id="wd-add-quiz"
               type="button"
               className="inline-flex items-center gap-1 rounded border border-red-900 px-3 py-1.5 text-sm bg-red-700 text-white cursor-pointer"
-              onClick={() => {
-                const id = addQuiz({title: "New Quiz", course: cid}); 
-                router.push(`/courses/${cid}/quizzes/${id}/edit`);
-              }}
+              onClick={onAddQuiz}
             >
               <GoPlus className="size-5"/> Quiz
             </button> 
@@ -109,7 +120,7 @@ export default function Quizzes() {
               )}
             </div>
           </div>
-        {/* )} */}
+        )}
       </div>
       <hr />
       <div className="wd-quiz mb-5 border border-neutral-400 p-0 text-xl">
@@ -122,6 +133,7 @@ export default function Quizzes() {
             {sortedQuizzes.map((quiz) => (
               <QuizItem 
                 key={quiz._id}
+                quiz={quiz}
                 cid={cid}
                 qid={quiz._id}
                 title={quiz.title}
@@ -137,5 +149,7 @@ export default function Quizzes() {
         }
       </div>
     </div>
+    
   );
+  
 }
