@@ -1,19 +1,14 @@
 "use client"
 
-import { useRouter} from "next/navigation";
-import { useState } from "react"; 
-import { Quiz, useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
+import { Quiz } from "@/app/(kambaz)/store/quizzesStore";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineCalendarMonth } from "react-icons/md";
-import { totalPoints } from "@/app/(kambaz)/utils/points";
 
 export default function QuizDetailsEditor({quiz, form, setForm} : {
   quiz: Quiz, 
   form: Quiz
   setForm: (quiz: Quiz) => void}) 
 {
-  const points = totalPoints(form.questions);
-  const router = useRouter(); 
   return (
     <div id="wd-quiz-details-editor">
       <input 
@@ -196,7 +191,7 @@ export default function QuizDetailsEditor({quiz, form, setForm} : {
                 <input 
                   className="flex-1 border-0 py-2 pl-2 text-sm"
                   type="date"
-                  value={form.due} 
+                  value={form.due ?? ""} 
                   onChange={(e) => setForm({ ...form, due: e.target.value})}
                   id="wd-due-date"
                 />
@@ -211,7 +206,7 @@ export default function QuizDetailsEditor({quiz, form, setForm} : {
                   <input 
                     className="flex-1 border-0 py-2 pl-2 text-sm"
                     type="date"
-                    value={form.available} 
+                    value={form.available ?? ""} 
                     onChange={(e) => setForm({ ...form, available: e.target.value})}
                     id="wd-available-from"
                   />
@@ -225,7 +220,7 @@ export default function QuizDetailsEditor({quiz, form, setForm} : {
                   <input 
                     className="flex-1 border-0 py-2 pl-2 text-sm"
                     type="date"
-                    value={form.until}
+                    value={form.until ?? ""}
                     onChange={(e) => setForm({ ...form, until: e.target.value})}
                     id="wd-available-until"
                   />

@@ -1,7 +1,6 @@
 "use client" 
 import { Question } from "@/app/(kambaz)/store/quizzesStore";
 import { BsTrash3 } from "react-icons/bs";
-import { FaLongArrowAltRight } from "react-icons/fa";
 import { GoPlus } from "react-icons/go";
 
 export default function FillInBlankItem({question, onChange} : {

@@ -1,6 +1,6 @@
 "use client"
 import { useState } from "react"; 
-import { Question, Quiz, useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
+import { Question } from "@/app/(kambaz)/store/quizzesStore";
 import { IoIosArrowDown } from "react-icons/io";
 import MultipleChoiceItem from "./MultipleChoiceItem";
 import { FaPencilAlt } from "react-icons/fa";

@@ -1,18 +1,11 @@
 "use client"
 
-import Link from "next/link";
-import { useParams, useRouter} from "next/navigation";
-import { useState } from "react"; 
-import { IoIosArrowDown } from "react-icons/io";
-import { MdOutlineCalendarMonth } from "react-icons/md";
-import { Question, Quiz, useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
+import { Question, Quiz } from "@/app/(kambaz)/store/quizzesStore";
 import { GoPlus } from "react-icons/go";
 import QuestionEditor from "./QuestionEditor";
 
 export default function QuizQuestionsEditor({ form, setForm }: {
   form: Quiz, setForm: (quiz: Quiz) => void }) {
-  const { cid, qid } = useParams<{ cid: string, qid: string }>(); 
-  const router = useRouter(); 
   if (!form) return <div>Quiz not found</div>; 
   const questions = form.questions ?? []; 
   const addQuestion = () => 
