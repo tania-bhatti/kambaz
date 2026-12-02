@@ -10,29 +10,16 @@ export default function Signup() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("STUDENT");
+  
   const router = useRouter();
   const { setCurrentUser } = useAccountContext();
+  
   const signup = async () => {
-    const current = await client.signup({ username, password });
+    if (!username || !password) return;
+    const current = await client.signup({ username, password, role });
     setCurrentUser(current);
     router.push("/account/profile");
   };
-  // const signup = () => {
-  //   if (!username || !password) return;
-  //   setCurrentUser({
-  //     _id: crypto.randomUUID(),
-  //     username,
-  //     password,
-  //     firstName: "",
-  //     lastName: "",
-  //     email: "",
-  //     role,
-  //     loginId: "",
-  //     section: "",
-  //     lastActivity: "",
-  //     totalActivity: "",
-  //   });
-  
 
   return (
     <div id="wd-signup-screen" className="max-w-sm">
