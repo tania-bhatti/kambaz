@@ -1,7 +1,7 @@
 "use client"
 
 import { create } from "zustand"; 
-// import quizzesJson from "../database/quizzes.json"; 
+import quizzesJson from "../database/quizzes.json"; 
 
 const today = new Date().toISOString().slice(0, 16);
 
@@ -53,7 +53,7 @@ type QuizzesStore = {
 };
 
 export const useQuizzesStore = create<QuizzesStore>((set) => ({
-  quizzes: [], 
+  quizzes: quizzesJson as Quiz[], 
   addQuiz: (quiz) => 
     set((state) => ({
       quizzes: [...state.quizzes, quiz]

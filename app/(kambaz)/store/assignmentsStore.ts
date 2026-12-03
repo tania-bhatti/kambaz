@@ -22,7 +22,7 @@ type AssignmentsStore = {
 } 
 
 export const useAssignmentsStore = create<AssignmentsStore>((set) => ({
-  assignments: [],
+  assignments: assignmentsJson as Assignment[],
   addAssignment: (assignment) =>
     set((state) => ({
       assignments: [...state.assignments, assignment],
