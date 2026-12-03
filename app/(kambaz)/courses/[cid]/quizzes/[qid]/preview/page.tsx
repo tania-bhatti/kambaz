@@ -1,15 +1,24 @@
 "use client"
 
-import { useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
+import { Quiz, useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
 import { useParams, useRouter } from "next/navigation";
 import { PiWarningCircle } from "react-icons/pi";
 import { FaPencilAlt } from "react-icons/fa";
 import TakeQuiz from "../TakeQuiz";
+import { useEffect, useState } from "react";
+import { findAllQuizzes } from "../../client";
 
 export default function QuizPreview() {
   const router = useRouter();
   const { cid, qid } = useParams<{ cid: string, qid: string}>();
-  const quizzes = useQuizzesStore((state) => state.quizzes); 
+  const [quizzes, setQuizzes] = useState<Quiz[]>([]); 
+    const fetchQuizzes = async () => {
+      const quizzes = await findAllQuizzes(); 
+      setQuizzes(quizzes); 
+    }; 
+    useEffect(() => {
+      fetchQuizzes(); 
+    }, []);
   const quiz = quizzes.find((q) => q._id === qid); 
   if (!quiz) return <div>Quiz not found</div>
   return (
