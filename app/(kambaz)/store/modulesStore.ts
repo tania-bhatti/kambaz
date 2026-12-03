@@ -30,7 +30,8 @@ type ModulesStore = {
 };
 
 export const useModulesStore = create<ModulesStore>((set) => ({
-  modules: modulesJson as CourseModule[],
+  // modules: modulesJson as CourseModule[],
+  modules: [],
   addModule: (module) =>
   set((state) => ({
     modules: [...state.modules, module],

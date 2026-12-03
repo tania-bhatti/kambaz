@@ -27,7 +27,7 @@ type CoursesStore = {
 };
 
 export const useCoursesStore = create<CoursesStore>((set) => ({
-  courses: coursesJson,
+  courses: [],
   setCourses: (courses) => set({ courses }),
   addCourse: (course) =>
     set((state) => ({

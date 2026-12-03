@@ -13,7 +13,7 @@ type EnrollmentsStore = {
 };
 
 export const useEnrollmentsStore = create<EnrollmentsStore>((set) => ({
-  enrollments: enrollmentsJson,
+  enrollments: [],
   enrollIntoCourse: (userId, courseId) =>
     set((state) => ({
       enrollments: [
