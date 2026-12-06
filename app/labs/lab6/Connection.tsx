@@ -8,7 +8,7 @@ const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
 export default function Connection() {
   const [status, setStatus] = useState<unknown>("Click to read the connection status."); 
   const readStatus = async () => {
-    const response = await axios.get(`${HTTP_SERVER}/lab6/connection`); 
+    const response = await axios.get(`${HTTP_SERVER}/lab6/status`); 
     setStatus(response.data);
   };
   return (

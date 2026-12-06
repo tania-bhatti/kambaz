@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter} from "next/navigation";
 import { useState } from "react"; 
-import { useAssignmentsStore } from "@/app/(kambaz)/store/assignmentsStore";
+import { Assignment, useAssignmentsStore } from "@/app/(kambaz)/store/assignmentsStore";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineCalendarMonth } from "react-icons/md";
 import * as client from "../../../client";
@@ -20,9 +20,9 @@ export default function AssignmentEditor() {
   const [available, setAvailable] = useState(assignment?.available ?? ""); 
   const [description, setDescription] = useState(assignment?.description ?? "");
 
-  const onUpdateAssignment = async (assignment: { _id: string; [key: string]: unknown}) => {
-    const saved = await client.updateAssignment(assignment);
-    updateAssignment(saved);
+  const onUpdateAssignment = async (assignment: Assignment) => {
+    await client.updateAssignment(assignment);
+    updateAssignment(assignment);
   };
   const onAddAssignment = async (newAssignment: object) => {
     const created = await client.createAssignmentForCourse(cid, newAssignment);
@@ -224,10 +224,10 @@ export default function AssignmentEditor() {
         <button
           type="button"
           id="wd-save"
-          onClick={() => { 
+          onClick={async () => { 
             if (!title.trim()) return;
-            assignment ? onUpdateAssignment({...assignment, title, description, points, due, available }) 
-            : onAddAssignment({ title, description, course: cid, points, due, available})
+            assignment ? await onUpdateAssignment({...assignment, title, description, points, due, available }) 
+            : await onAddAssignment({ title, description, course: cid, points, due, available})
             router.push(`/courses/${cid}/assignments`);
           }}
           className="rounded border px-3 py-2 border-red-700 bg-red-700 text-white no-underline"

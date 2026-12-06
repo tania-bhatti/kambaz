@@ -1,8 +1,8 @@
 "use client"
 import { FaPlus, FaSearch } from "react-icons/fa";
 import AssignmentItem from "./AssignmentItem";
-import { useParams, useRouter } from "next/navigation";
-import { useAssignmentsStore } from "../../../store/assignmentsStore";
+import { useParams } from "next/navigation";
+import { Assignment, useAssignmentsStore } from "../../../store/assignmentsStore";
 import * as client from "../../client";
 import { useEffect, useState } from "react";
 
@@ -21,7 +21,19 @@ export default function Assignments() {
   const addAssignment = useAssignmentsStore((state) => state.addAssignment);
   const updateAssignment = useAssignmentsStore((state) => state.updateAssignment);
   const deleteAssignment = useAssignmentsStore((state) => state.deleteAssignment);
-  const router = useRouter(); 
+
+  const onAddAssignment = async () => {
+    const created = await client.createAssignmentForCourse(cid, draft);
+    addAssignment(created);
+  };
+  const onUpdateAssignment = async (assignment: Assignment) => {
+    await client.updateAssignment(assignment);
+    updateAssignment(assignment);
+  };
+  const onDeleteAssignment = async (assignmentId: string) => {
+    await client.deleteAssignment(assignmentId);
+    deleteAssignment(assignmentId);
+  };
 
   useEffect(() => {
     const load = async () => {
@@ -29,19 +41,6 @@ export default function Assignments() {
     };
     load();
   }, [cid]);
-
-  const onAddAssignment = async () => {
-    const created = await client.createAssignmentForCourse(cid, draft);
-    addAssignment(created);
-  };
-  const onUpdateAssignment = async (assignment: { _id: string; }) => {
-    const saved = await client.updateAssignment(assignment);
-    updateAssignment(saved);
-  };
-  const onDeleteAssignment = async (assignmentId: string) => {
-    await client.deleteAssignment(assignmentId);
-    deleteAssignment(assignmentId);
-  };
 
   return (
     <div id="wd-assignments">
@@ -89,8 +88,8 @@ export default function Assignments() {
             aid={assignment._id}
             title={assignment.title}
             details={`Multiple Modules | Not available until ${assignment.available} | Due ${assignment.due} | ${assignment.points} pts`}
-            onDeleteAssignment={() => onDeleteAssignment}
-            onUpdateAssignment={() => onUpdateAssignment}
+            onDeleteAssignment={() => onDeleteAssignment(assignment._id)}
+            onUpdateAssignment={() => onUpdateAssignment(assignment)}
           />
         ))}
       </ul>
