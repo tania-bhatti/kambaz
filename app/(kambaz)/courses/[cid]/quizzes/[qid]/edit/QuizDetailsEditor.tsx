@@ -98,18 +98,6 @@ export default function QuizDetailsEditor({quiz, form, setForm} : {
               />
               <label className="wd-time-limit ms-1">Minutes</label> 
             </div>
-            {/* <div className="mt-2">
-              <input 
-                id="wd-points"
-                type="number" 
-                min={0}
-                value={form.points ?? 0}
-                className="w-[70px] px-2 py-2 border rounded-xs border-gray-300"
-                onChange={(e) => setForm({ ...form, points: parseInt(e.target.value)})}
-                
-              />
-              <label className="wd-time-limit ms-1">Points</label> 
-            </div> */}
             <div className="mt-2">
               <input
                 id="wd-access-code"
@@ -189,8 +177,8 @@ export default function QuizDetailsEditor({quiz, form, setForm} : {
               <br />
               <div className="flex border border-gray-300 rounded-xs">
                 <input 
-                  className="flex-1 border-0 py-2 pl-2 text-sm"
-                  type="date"
+                  className="flex-1 border-0 py-2 pl-2 text-sm [&::-webkit-calendar-picker-indicator]:opacity-0"
+                  type="datetime-local"
                   value={form.due ?? ""} 
                   onChange={(e) => setForm({ ...form, due: e.target.value})}
                   id="wd-due-date"
@@ -198,34 +186,32 @@ export default function QuizDetailsEditor({quiz, form, setForm} : {
                 <div className="flex bg-gray-200 p-2"><MdOutlineCalendarMonth size={25}/></div>
               </div>
             </div>
-            <div className="flex gap-2">
-              <div className="flex-1">
-                <label htmlFor="wd-available-from">Available From: </label>
-                <br />
-                <div className="flex border border-gray-300 rounded-xs">
-                  <input 
-                    className="flex-1 border-0 py-2 pl-2 text-sm"
-                    type="date"
-                    value={form.available ?? ""} 
-                    onChange={(e) => setForm({ ...form, available: e.target.value})}
-                    id="wd-available-from"
-                  />
-                  <div className="flex bg-gray-200 p-2"><MdOutlineCalendarMonth size={25}/></div>
-                </div>
+            <div>
+              <label htmlFor="wd-available-from">Available From: </label>
+              <br />
+              <div className="flex border border-gray-300 rounded-xs">
+                <input 
+                  className="flex-1 border-0 py-2 pl-2 text-sm [&::-webkit-calendar-picker-indicator]:opacity-0"
+                  type="datetime-local"
+                  value={form.available ?? ""} 
+                  onChange={(e) => setForm({ ...form, available: e.target.value})}
+                  id="wd-available-from"
+                />
+                <div className="flex bg-gray-200 p-2"><MdOutlineCalendarMonth size={25}/></div>
               </div>
-              <div className="flex-1">
-                <label htmlFor="wd-available-until">Until: </label>
-                <br />
-                <div className="flex border border-gray-300 rounded-xs">
-                  <input 
-                    className="flex-1 border-0 py-2 pl-2 text-sm"
-                    type="date"
-                    value={form.until ?? ""}
-                    onChange={(e) => setForm({ ...form, until: e.target.value})}
-                    id="wd-available-until"
-                  />
-                  <div className="flex bg-gray-200 p-2"><MdOutlineCalendarMonth size={25}/></div>
-                </div>
+            </div>
+            <div>
+              <label htmlFor="wd-available-until">Until: </label>
+              <br />
+              <div className="flex border border-gray-300 rounded-xs">
+                <input 
+                  className="flex-1 border-0 py-2 pl-2 text-sm [&::-webkit-calendar-picker-indicator]:opacity-0"
+                  type="datetime-local"
+                  value={form.until ?? ""} 
+                  onChange={(e) => setForm({ ...form, until: e.target.value})}
+                  id="wd-available-until"
+                />
+                <div className="flex bg-gray-200 p-2"><MdOutlineCalendarMonth size={25}/></div>
               </div>
             </div>
           </div>
