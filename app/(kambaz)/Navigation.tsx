@@ -12,7 +12,7 @@ import Link from "next/link";
 
 const LINKS = [
   {label: "Dashboard", path: "/dashboard", icon: AiOutlineDashboard},
-  {label: "Courses", path: "/courses", icon: LuBookText},
+  {label: "Courses", path: "/dashboard", icon: LuBookText},
   {label: "Calendar", path: "/calendar", icon: LuCalendarDays},
   {label: "Inbox", path: "/inbox", icon: LuInbox},
   {label: "Labs", path: "/labs", icon: LuSettings},
