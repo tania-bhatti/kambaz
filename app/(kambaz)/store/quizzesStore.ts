@@ -53,7 +53,7 @@ type QuizzesStore = {
 };
 
 export const useQuizzesStore = create<QuizzesStore>((set) => ({
-  quizzes: quizzesJson as Quiz[], 
+  quizzes: [], 
   addQuiz: (quiz) => 
     set((state) => ({
       quizzes: [...state.quizzes, quiz]
