@@ -2,13 +2,15 @@
 
 import dateToString from "../date";
 import QuestionItem from "./Questionitem";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { isCorrect } from "@/app/(kambaz)/utils/grading";
 import { Quiz } from "@/app/(kambaz)/store/quizzesStore";
 import { totalPoints } from "@/app/(kambaz)/utils/points";
 import { useAccountContext } from "@/app/(kambaz)/account/AccountContext";
+import { updateAttempt } from "../client";
+import * as client from "../client";
 
-export default function TakeQuiz({quiz} : {quiz: Quiz}) {
+export default function TakeQuiz({quiz, attemptId} : {quiz: Quiz, attemptId?: string}) {
   const [answers, setAnswers] = useState<Record<string, string | boolean>>({});
   const [submitted, setSubmitted] = useState(false); 
   const [startedDate] = useState(() => new Date()); 
@@ -20,10 +22,32 @@ export default function TakeQuiz({quiz} : {quiz: Quiz}) {
     }
     return total;
   }, 0);
+  const submitQuiz = async () => {
+    if (attemptId) {
+      await updateAttempt({
+      _id: attemptId, 
+      answers: answers, 
+      score: score, 
+      submitted: true,
+      submittedAt: new Date().toISOString(),
+    });
+    }
+    setSubmitted(true);
+  }
+  const onShowRecentAttempt = async () => {
+    let attempt; 
+    if (attemptId) {
+      attempt = await client.findAttemptById(attemptId); 
+      setAnswers(attempt?.answers ?? {});
+      setSubmitted(!!attempt.submitted);
+    };
+  };
+  useEffect(() => {
+    onShowRecentAttempt();
+  }, [attemptId])
   if (!quiz) return <div>Quiz not found</div>;
   return (
     <div className="ms-5">
-      <h1>{quiz.title}</h1>
       <p>Started: {dateToString(startedDate)}</p>
       <h2>Quiz Instructions</h2>
       <p>{quiz.description}</p>
@@ -49,7 +73,7 @@ export default function TakeQuiz({quiz} : {quiz: Quiz}) {
           <button 
             id="wd-submit"
             className="bg-gray-50 border border-gray-300 rounded-xs text-sm text-gray-700 px-4 py-2 cursor-pointer"
-            onClick={() => {setSubmitted(true)}}
+            onClick={() => submitQuiz()}
           >
             Submit Quiz
           </button>

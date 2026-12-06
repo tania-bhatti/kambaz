@@ -8,6 +8,7 @@ import { totalPoints } from "@/app/(kambaz)/utils/points";
 import { useEffect, useState } from "react";
 import * as client from "../client";
 import { Quiz } from "@/app/(kambaz)/store/quizzesStore";
+import TakeQuiz from "./TakeQuiz";
 
 function DetailRow({ label, value }: { label: string, value: string | number }) {
   return (
@@ -32,16 +33,55 @@ export default function QuizDetails() {
   const quiz = quizzes.find((q) => q._id === qid); 
   const { currentUser } = useAccountContext(); 
   const isFaculty = currentUser?.role === "FACULTY"; 
+  const [canAttemptAgain, setCanAttemptAgain] = useState(false);
+  const [mostRecentAttempt, setMostRecentAttempt] = useState<{_id: string, score: string} | null>(null);
   const router = useRouter();
   const boolToHtml = (b?: boolean) => b ? "Yes" : "No";
   const fetchQuizzes = async () => {
         const quizzes = await client.findAllQuizzes(); 
         setQuizzes(quizzes); 
       }; 
-    useEffect(() => {
-      fetchQuizzes(); 
-    }, []);
-
+  useEffect(() => {
+    fetchQuizzes(); 
+  }, []);
+  const onCreateAttempt = async () => {
+    if (!currentUser) return false;
+    const newAttempt = await client.createAttempt({
+      quiz: quiz?._id, 
+      student: currentUser._id, 
+      answers: {}, 
+      submitted: false, 
+    });
+    return newAttempt;
+  }; 
+  const takeMoreAttempts = async () => {
+    if (!currentUser?._id || !quiz?._id) return false;
+    const attempts = await client.findAttemptsByStudentId(currentUser._id); 
+    let quizAttempts = (attempts ?? []).filter((a: { quiz: string; submitted: boolean }) => (String(a.quiz) === String(quiz?._id)) && a.submitted === true); 
+    quizAttempts = [...quizAttempts].sort((a, b) => (a.submittedAt ?? "").localeCompare(b.submittedAt ?? "")); 
+    setMostRecentAttempt(quizAttempts.at(-1) ?? null);
+    if (quiz.multipleAttempts) {
+      return (quiz.howManyAttempts ?? 0) > quizAttempts.length;
+    }
+    return quizAttempts.length === 0;
+  };
+  useEffect(() => {
+    const checkAttempts = async () => {
+      const canTakeAgain = await takeMoreAttempts(); 
+      setCanAttemptAgain(canTakeAgain); 
+    }; 
+    if (quiz && currentUser?._id && !isFaculty) {
+      checkAttempts(); 
+    };
+  }, [currentUser?._id, quiz, isFaculty]);
+  const attemptAgain = async () => {
+    const canTakeAgain = await takeMoreAttempts(); 
+    setCanAttemptAgain(canTakeAgain);
+    if (canTakeAgain) {
+      const attempt = await onCreateAttempt(); 
+      router.push(`/courses/${cid}/quizzes/${qid}/studentQuiz/${attempt._id}`)
+    }
+  };
   if (!quiz) return <div>Quiz not found</div>;
   const availableDate = new Date(quiz.available); 
   const dueDate = new Date(quiz.due); 
@@ -49,7 +89,15 @@ export default function QuizDetails() {
   const points = totalPoints(quiz.questions);
   const current = new Date(); 
   const isClosed = untilDate < current;
-  const isAvailable = availableDate > current; 
+  const isAvailable = availableDate <= current; 
+  console.log({
+  isAvailable,
+  isClosed,
+  canAttemptAgain,
+  multipleAttempts: quiz.multipleAttempts,
+  howManyAttempts: quiz.howManyAttempts,
+  mostRecentAttempt
+});
   return (
     <div>
       <h1>{quiz.title}</h1> 
@@ -124,9 +172,10 @@ export default function QuizDetails() {
           <hr />
           <div className="flex gap-10">
             <StudentQuizDetails label="Due" value={dateToString(dueDate)} />
-            <StudentQuizDetails label="Points" value={quiz.points} />
-            <StudentQuizDetails label="Questions" value={quiz.numQuestions} />
-            <StudentQuizDetails label="Score" value="100" /> 
+            <StudentQuizDetails label="Points" value={totalPoints(quiz.questions)} />
+            <StudentQuizDetails label="Questions" value={quiz.questions.length} />
+            <StudentQuizDetails label="Score" value={mostRecentAttempt?.score ?? "Not started"} /> 
+            <StudentQuizDetails label="Attempts" value={quiz.howManyAttempts} />
             {/* score shouldnt be hardcoded, edit later */}
           </div>
           <div className="flex gap-15">
@@ -137,12 +186,20 @@ export default function QuizDetails() {
         </div>
         <div className="w-[800px] flex justify-center">
            {/* button shouldnt appear if it's past the due date */}
-          {(isAvailable || !isClosed) && (
-            <button className="bg-red-700 border border-red-800 rounded-xs text-sm text-white px-3 py-1 cursor-pointer">
+          {(isAvailable && !isClosed && canAttemptAgain) && (
+            <button 
+              className="bg-red-700 border border-red-800 rounded-xs text-sm text-white px-3 py-1 cursor-pointer"
+              onClick={() => attemptAgain()}
+            >
               Take the Quiz
             </button>
-          )}
+          )} 
         </div>
+        {(!canAttemptAgain && (
+          <div>
+            <TakeQuiz quiz={quiz} attemptId={mostRecentAttempt?._id}/>
+          </div>
+        ))}
       </>
       )}
     </div>
