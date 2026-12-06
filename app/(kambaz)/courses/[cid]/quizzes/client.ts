@@ -34,6 +34,11 @@ export const findAllAttempts = async () => {
   return response.data; 
 }
 
+export const findAttemptById = async (attemptId: string) => {
+  const response = await axiosWithCredentials.get(`${ATTEMPTS_API}/${attemptId}`); 
+  return response.data; 
+}
+
 export const findAttemptsByQuizId = async (quizId: string) => {
   const response = await axiosWithCredentials.get(`${ATTEMPTS_API}/quiz/${quizId}`);
   return response.data; 
