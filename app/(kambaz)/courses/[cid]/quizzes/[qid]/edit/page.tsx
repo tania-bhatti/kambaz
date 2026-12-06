@@ -3,15 +3,17 @@
 import { useParams, useRouter} from "next/navigation";
 import QuizDetailsEditor from "./QuizDetailsEditor";
 import { MdBlock } from "react-icons/md";
-import { IoIosCheckmarkCircle } from "react-icons/io";
+import { IoIosCheckmarkCircle, IoMdMore } from "react-icons/io";
 import QuizQuestionsEditor from "./QuizQuestionsEditor";
 import { useEffect, useState } from "react";
 import { totalPoints } from "@/app/(kambaz)/utils/points";
 import { findAllQuizzes, updateQuiz } from "../../client";
-import { Quiz } from "@/app/(kambaz)/store/quizzesStore";
+import { Quiz, useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
+import * as client from "../../client"
 
 export default function QuizEditor() {
   const { cid, qid } = useParams<{ cid: string, qid: string}>();
+  const publishQuiz = useQuizzesStore((state) => state.publishQuiz);
   const [quizzes, setQuizzes] = useState<Quiz[]>([]); 
   const fetchQuizzes = async () => {
     const quizzes = await findAllQuizzes(); 
@@ -30,6 +32,7 @@ export default function QuizEditor() {
   const [openQuizDetails, setOpenQuizDetails] = useState(true);
   const [openQuizQuestions, setOpenQuizQuestions] = useState(false);
   const [form, setForm] = useState<Quiz | undefined>(undefined);
+  const [menuOpen, setMenuOpen] = useState(false);
   if (!quiz || !form) return <div>Quiz not found</div>;
   const points = totalPoints(form.questions);
   const save = async () => {
@@ -37,7 +40,12 @@ export default function QuizEditor() {
     router.push(`/courses/${cid}/quizzes/${qid}`);
   };
   const cancel = () => router.push(`/courses/${cid}/quizzes`);
-  
+  const saveAndPublish = async () => {
+    save(); 
+    const updatedQuiz = {...quiz, published: !quiz.published};
+    client.updateQuiz(updatedQuiz);
+    publishQuiz(qid);
+  };
   return (
     <div className="w-[600px] mt-5 ms-5">
       <div className="flex items-center justify-end gap-4 mb-3">
@@ -53,6 +61,31 @@ export default function QuizEditor() {
               <span>Not Published</span>
             </div>
         }
+        <button 
+          id="wd-more-quiz"
+          type="button"
+          className="inline-flex items-center gap-1 py-1 border border-gray-300 rounded cursor-pointer"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <IoMdMore className="size-5"/>
+        </button>
+        <div className="relative">
+          {menuOpen && (
+            <div className="flex flex-col w-[180px] border border-gray-300 absolute gap-1 right-0 top-10 z-10 bg-white rounded px-3 py-5">
+              <button 
+                id="wd-menu-save-publish"
+                className="w-full text-left bg-transparent border-0 cursor-pointer"
+                onClick={() => {
+                  saveAndPublish();
+                  setMenuOpen(false);
+                }}
+                title="Save and publish"
+              >
+                Save and Publish Quiz
+              </button>
+            </div>
+          )}
+        </div>
       </div>
       <hr />
       <div className="flex border-b border-gray-300 mb-5">
@@ -105,4 +138,8 @@ export default function QuizEditor() {
       </div>
     </div>
   );
+}
+
+function publishQuiz(qid: string) {
+  throw new Error("Function not implemented.");
 }

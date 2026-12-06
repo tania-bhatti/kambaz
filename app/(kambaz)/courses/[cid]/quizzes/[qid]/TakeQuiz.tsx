@@ -48,7 +48,6 @@ export default function TakeQuiz({quiz, attemptId} : {quiz: Quiz, attemptId?: st
   if (!quiz) return <div>Quiz not found</div>;
   return (
     <div className="ms-5">
-      <p>Started: {dateToString(startedDate)}</p>
       <h2>Quiz Instructions</h2>
       <p>{quiz.description}</p>
       {submitted ? (
