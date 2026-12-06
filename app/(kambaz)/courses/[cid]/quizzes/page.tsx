@@ -20,7 +20,7 @@ export default function Quizzes() {
   const isFaculty = currentUser?.role === "FACULTY"; 
   const isAdministrator = currentUser?.role === "ADMINISTRATOR"; 
   const { cid } = useParams<{ cid: string }>(); 
-  const quizzes = allQuizzes.filter((q) => q.course === cid); 
+  const quizzes = (isFaculty || isAdministrator) ? allQuizzes.filter((q) => q.course === cid) : allQuizzes.filter((q) => (q.course === cid) && (q.published === true)); 
   const sortedQuizzes = quizzes.toSorted((a, b) => {
     if (sortBy === "title") return a.title.localeCompare(b.title); 
     if (sortBy === "due") return a.due.localeCompare(b.due); 
