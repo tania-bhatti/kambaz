@@ -176,7 +176,6 @@ export default function QuizDetails() {
             <StudentQuizDetails label="Questions" value={quiz.questions.length} />
             <StudentQuizDetails label="Score" value={mostRecentAttempt?.score ?? "Not started"} /> 
             <StudentQuizDetails label="Attempts" value={quiz.howManyAttempts} />
-            {/* score shouldnt be hardcoded, edit later */}
           </div>
           <div className="flex gap-15">
             <StudentQuizDetails label="Available" value={`${dateToString(availableDate)} - ${dateToString(untilDate)}`} />
@@ -195,8 +194,9 @@ export default function QuizDetails() {
             </button>
           )} 
         </div>
-        {(!canAttemptAgain && (
+        {(mostRecentAttempt && (
           <div>
+            <h2 className="font-normal ms-5">Attempt History</h2>
             <TakeQuiz quiz={quiz} attemptId={mostRecentAttempt?._id}/>
           </div>
         ))}
