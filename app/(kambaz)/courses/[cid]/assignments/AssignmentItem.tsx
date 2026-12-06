@@ -13,7 +13,6 @@ export default function AssignmentItem({
   onDeleteAssignment: () => void;
   onUpdateAssignment: () => void;
 }) {
-  const deleteAssignment = useAssignmentsStore((state) => state.deleteAssignment); 
 
   return (
     <li className="wd-assignment-list-item mb-3 flex gap-3 border border-neutral-300 border-l-[3px] border-l-green-600 bg-white p-3">

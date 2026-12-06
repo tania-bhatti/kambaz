@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import Module from "./Module";
 import ModuleControls from "./ModuleControls";
@@ -10,8 +10,6 @@ import * as client from "../../client";   // courses/client.ts
 export default function Modules() {
   const { cid } = useParams<{ cid: string }>();
   const modules = useModulesStore((state) => state.modules);
-  const addModuleToStore = useModulesStore((state) => state.addModule);
-  const [moduleName, setModuleName] = useState("");
   const setModules = useModulesStore((state) => state.setModules);
   const addModule = useModulesStore((state) => state.addModule);
   const deleteModule = useModulesStore((state) => state.deleteModule);
