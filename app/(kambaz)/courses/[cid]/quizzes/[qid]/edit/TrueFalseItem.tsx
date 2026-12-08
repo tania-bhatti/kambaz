@@ -2,9 +2,9 @@
 import { Question } from "@/app/(kambaz)/store/quizzesStore";
 import { FaLongArrowAltRight } from "react-icons/fa";
 
-export default function TrueFalseItem({question, onChange} : {
+export default function TrueFalseItem({question, setForm} : {
   question: Question, 
-  onChange: (question: Question) => void
+  setForm: (question: Question) => void
 }) {
   return(
     <div className="mb-3">
@@ -14,7 +14,7 @@ export default function TrueFalseItem({question, onChange} : {
         name={`wd-tf-${question._id}`}
         checked={question.answer === true}
         className="sr-only"
-        onChange={() => onChange({...question, answer: true})}
+        onChange={() => setForm({...question, answer: true})}
       />
       <label 
         htmlFor={`wd-true-${question._id}`}
@@ -29,7 +29,7 @@ export default function TrueFalseItem({question, onChange} : {
         name={`wd-tf-${question._id}`}
         checked={question.answer === false}
         className="sr-only"
-        onChange={() => onChange({...question, answer: false})}
+        onChange={() => setForm({...question, answer: false})}
       />
       <label 
         htmlFor={`wd-false-${question._id}`}

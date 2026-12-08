@@ -3,22 +3,22 @@ import { Question } from "@/app/(kambaz)/store/quizzesStore";
 import { BsTrash3 } from "react-icons/bs";
 import { GoPlus } from "react-icons/go";
 
-export default function FillInBlankItem({question, onChange} : {
+export default function FillInBlankItem({question, setForm} : {
   question: Question, 
-  onChange: (question: Question) => void
+  setForm: (question: Question) => void
 }) {
   const updateChoice = (index: number, text: string) => 
-    onChange({
+    setForm({
       ...question, 
       answers: question.answers.map((a, i) => (i === index ? text : a)),
     });
   const addChoice = () => 
-    onChange({
+    setForm({
       ...question, 
       answers: [...question.answers, ""],
     });
   const removeChoice = (index: number) => 
-    onChange({
+    setForm({
       ...question, 
       answers: question.answers.filter((_, i) => i !== index),
     }); 

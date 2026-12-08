@@ -79,13 +79,13 @@ export default function QuestionEditor({ question, updateQuestion, deleteQuestio
         </div>
         <h4>Answers:</h4>
         {form.type === "MC" && 
-          <MultipleChoiceItem question={form} onChange={setForm}/>
+          <MultipleChoiceItem question={form} setForm={setForm}/>
         }
         {form.type === "TF" && 
-          <TrueFalseItem question={form} onChange={setForm}/>
+          <TrueFalseItem question={form} setForm={setForm}/>
         }
         {form.type === "FIB" && 
-          <FillInBlankItem question={form} onChange={setForm}/>
+          <FillInBlankItem question={form} setForm={setForm}/>
         }
         <div>
           <button 

@@ -4,27 +4,27 @@ import { BsTrash3 } from "react-icons/bs";
 import { FaLongArrowAltRight } from "react-icons/fa";
 import { GoPlus } from "react-icons/go";
 
-export default function MultipleChoiceItem({question, onChange} : {
+export default function MultipleChoiceItem({question, setForm} : {
   question: Question, 
-  onChange: (question: Question) => void
+  setForm: (question: Question) => void
 }) {
   const updateChoice = (id: string, text: string) => 
-    onChange({
+    setForm({
       ...question, 
       choices: question.choices.map((c) => (c._id === id ? {...c, text} : c)),
     });
   const addChoice = () => 
-    onChange({
+    setForm({
       ...question, 
       choices: [...question.choices, {_id: crypto.randomUUID(), text: "", correct: false}],
     });
   const removeChoice = (id: string) => 
-    onChange({
+    setForm({
       ...question, 
       choices: question.choices.filter((c) => c._id !== id),
     }); 
   const markCorrect = (id: string) => 
-    onChange({
+    setForm({
       ...question, 
       choices: question.choices.map((c) => ({...c, correct: c._id === id})), 
     });
