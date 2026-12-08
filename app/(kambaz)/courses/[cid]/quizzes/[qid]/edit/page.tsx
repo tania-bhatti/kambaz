@@ -41,7 +41,8 @@ export default function QuizEditor() {
   };
   const cancel = () => router.push(`/courses/${cid}/quizzes`);
   const saveAndPublish = async () => {
-    save(); 
+    await updateQuiz(form);
+    router.push(`/courses/${cid}/quizzes`);
     const updatedQuiz = {...quiz, published: !quiz.published};
     client.updateQuiz(updatedQuiz);
     publishQuiz(qid);
