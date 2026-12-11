@@ -43,9 +43,7 @@ export default function MultipleChoiceItem({question, setForm} : {
               className={`${c.correct ? "text-green-600 me-1.5" : "text-black"}`}
             >
               {c.correct ? (
-                <>
-                  Correct Answer
-                </>
+                  "Correct Answer"
               ) : (
                 "Possible Answer"
               )}

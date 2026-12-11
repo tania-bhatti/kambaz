@@ -77,7 +77,6 @@ export default function QuizDetailsEditor({quiz, form, setForm} : {
               onChange={(e) => setForm({ ...form, showCorrectAnswers: e.target.value })}
             >
               <option value="Immediately">Immediately</option>
-              <option value="After last attempt">After last attempt</option>
               <option value="After due date">After due date</option>
               <option value="Never">Never</option>
             </select>
@@ -105,7 +104,7 @@ export default function QuizDetailsEditor({quiz, form, setForm} : {
                 className="w-[70px] px-1 py-1 border rounded-xs border-gray-300 text-sm"
                 onChange={(e) => setForm({ ...form, accessCode: e.target.value })}
               />
-              <label className="wd-time-limit ms-1">Access Code</label> 
+              <label htmlFor="wd-acces-code" className="wd-time-limit ms-1">Access Code</label> 
             </div>
             <div className="mt-2">
               <input 
