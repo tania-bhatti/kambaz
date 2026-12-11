@@ -8,7 +8,7 @@ import { totalPoints } from "@/app/(kambaz)/utils/points";
 import { useEffect, useState } from "react";
 import * as client from "../client";
 import { Quiz } from "@/app/(kambaz)/store/quizzesStore";
-import TakeQuiz from "./TakeQuiz";
+import TakeQuiz from "./takeQuiz/TakeQuiz";
 
 function DetailRow({ label, value }: { label: string, value: string | number }) {
   return (
@@ -184,7 +184,6 @@ export default function QuizDetails() {
           <hr />
         </div>
         <div className="w-[800px] flex justify-center">
-           {/* button shouldnt appear if it's past the due date */}
           {(isAvailable && !isClosed && canAttemptAgain) && (
             <button 
               className="bg-red-700 border border-red-800 rounded-xs text-sm text-white px-3 py-1 cursor-pointer"

@@ -2,7 +2,7 @@
 
 import { Quiz, useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
 import { useParams, useRouter } from "next/navigation";
-import TakeQuiz from "../../TakeQuiz";
+import TakeQuiz from "../../takeQuiz/TakeQuiz";
 import { useEffect, useState } from "react";
 import { findAllQuizzes } from "../../../client";
 import { useAccountContext } from "@/app/(kambaz)/account/AccountContext";

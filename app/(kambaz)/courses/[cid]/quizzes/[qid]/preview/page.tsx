@@ -4,7 +4,7 @@ import { Quiz, useQuizzesStore } from "@/app/(kambaz)/store/quizzesStore";
 import { useParams, useRouter } from "next/navigation";
 import { PiWarningCircle } from "react-icons/pi";
 import { FaPencilAlt } from "react-icons/fa";
-import TakeQuiz from "../TakeQuiz";
+import TakeQuiz from "../takeQuiz/TakeQuiz";
 import { useEffect, useState } from "react";
 import { findAllQuizzes } from "../../client";
 

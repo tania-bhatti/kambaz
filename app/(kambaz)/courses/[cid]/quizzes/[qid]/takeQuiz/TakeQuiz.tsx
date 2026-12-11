@@ -1,14 +1,14 @@
 "use client"
 
-import dateToString from "../date";
+import dateToString from "../../date";
 import QuestionItem from "./Questionitem";
 import { useEffect, useState } from "react";
 import { isCorrect } from "@/app/(kambaz)/utils/grading";
 import { Quiz } from "@/app/(kambaz)/store/quizzesStore";
 import { totalPoints } from "@/app/(kambaz)/utils/points";
 import { useAccountContext } from "@/app/(kambaz)/account/AccountContext";
-import { updateAttempt } from "../client";
-import * as client from "../client";
+import { updateAttempt } from "../../client";
+import * as client from "../../client";
 
 export default function TakeQuiz({quiz, attemptId} : {quiz: Quiz, attemptId?: string}) {
   const [answers, setAnswers] = useState<Record<string, string | boolean>>({});
