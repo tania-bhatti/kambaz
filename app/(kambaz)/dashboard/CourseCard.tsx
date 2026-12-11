@@ -18,6 +18,7 @@ export default function CourseCard({
   onDelete: () => void;
 }) {
   const { currentUser } = useAccountContext();
+  const isFaculty = currentUser?.role === "FACULTY" || currentUser?.role === "ADMINISTRATOR"; 
   const enrolled = currentUser
     ? enrolledIds.includes(course._id)
     : null;
@@ -63,6 +64,7 @@ export default function CourseCard({
           <button type="button" className="inline-flex items-center justify-center rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white">
             Go
           </button>
+          {isFaculty && (<>
           <button
             type="button"
             id="wd-edit-course-click"
@@ -85,6 +87,7 @@ export default function CourseCard({
           >
             Delete
           </button>
+          </>)}
           {enrolled !== null && (
             <button
               type="button"

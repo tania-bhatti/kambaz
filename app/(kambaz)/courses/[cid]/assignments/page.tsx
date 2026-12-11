@@ -5,9 +5,12 @@ import { useParams } from "next/navigation";
 import { Assignment, useAssignmentsStore } from "../../../store/assignmentsStore";
 import * as client from "../../client";
 import { useEffect, useState } from "react";
+import { useAccountContext } from "@/app/(kambaz)/account/AccountContext";
 
 export default function Assignments() {
   const { cid } = useParams<{ cid: string }>();
+  const { currentUser } = useAccountContext();
+  const isFaculty = currentUser?.role === "FACULTY" || currentUser?.role === "ADMINISTRATOR";
   const [draft, setDraft] = useState({
     title: "New Assignment",
     description: "",
@@ -53,6 +56,7 @@ export default function Assignments() {
             className="rounded border py-1.5 pr-3 pl-9 text-sm"
           />
         </div>
+        {isFaculty && (
         <div className="flex gap-2">
           <button
             id="wd-add-assignment-group"
@@ -70,6 +74,7 @@ export default function Assignments() {
             <FaPlus /> Assignment
           </button>
         </div>
+        )}
       </div>
       <h3
         id="wd-assignments-title"

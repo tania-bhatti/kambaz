@@ -2,14 +2,17 @@ import { useState } from "react";
 import { FaPlus } from "react-icons/fa";
 import { useParams } from "next/navigation";
 import { useModulesStore } from "../../../store/modulesStore";
+import { useAccountContext } from "@/app/(kambaz)/account/AccountContext";
 
 export default function ModuleEditor({ onAddModule }: { onAddModule: (m: { name: string; course: string }) => void }) {
   const { cid } = useParams();
   const [show, setShow] = useState(false);
   const [moduleName, setModuleName] = useState("");
+  const { currentUser } = useAccountContext(); 
+  const isFaculty = currentUser?.role === "FACULTY" || currentUser?.role === "ADMINISTRATOR"; 
   const addModule = useModulesStore((state) => state.addModule);
   return (
-    <>
+    <> {isFaculty && (<> 
       <button
         type="button"
         className="inline-flex items-center gap-1 rounded border border-red-600 bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
@@ -70,6 +73,7 @@ export default function ModuleEditor({ onAddModule }: { onAddModule: (m: { name:
           </div>
         </div>
       )}
+      </>)}
     </>
   );
 }
