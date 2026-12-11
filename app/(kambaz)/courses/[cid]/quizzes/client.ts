@@ -29,20 +29,10 @@ export const updateQuiz = async (quiz: any) => {
   return response.data; 
 }
 
-export const findAllAttempts = async () => {
-  const response = await axiosWithCredentials.get(ATTEMPTS_API); 
-  return response.data; 
-}
-
 export const findAttemptById = async (attemptId: string) => {
   const response = await axiosWithCredentials.get(`${ATTEMPTS_API}/${attemptId}`); 
   return response.data; 
 }
-
-export const findAttemptsByQuizId = async (quizId: string) => {
-  const response = await axiosWithCredentials.get(`${ATTEMPTS_API}/quiz/${quizId}`);
-  return response.data; 
-}; 
 
 export const findAttemptsByStudentId = async (studentId: string) => {
   const response = await axiosWithCredentials.get(`${ATTEMPTS_API}/student/${studentId}`);

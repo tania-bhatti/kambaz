@@ -1,21 +1,16 @@
 "use client"
 
-import dateToString from "../../date";
 import QuestionItem from "./Questionitem";
 import { useEffect, useState } from "react";
 import { isCorrect } from "@/app/(kambaz)/utils/grading";
 import { Quiz } from "@/app/(kambaz)/store/quizzesStore";
 import { totalPoints } from "@/app/(kambaz)/utils/points";
-import { useAccountContext } from "@/app/(kambaz)/account/AccountContext";
 import { updateAttempt } from "../../client";
 import * as client from "../../client";
 
 export default function TakeQuiz({quiz, attemptId} : {quiz: Quiz, attemptId?: string}) {
   const [answers, setAnswers] = useState<Record<string, string | boolean>>({});
   const [submitted, setSubmitted] = useState(false); 
-  const [startedDate] = useState(() => new Date()); 
-  const { currentUser } = useAccountContext(); 
-  const isStudent = currentUser?.role === "STUDENT"; 
   const score = (quiz.questions ?? []).reduce((total, question) => {
     if (isCorrect(question, answers[question._id])) {
       total += question.points;
@@ -39,7 +34,7 @@ export default function TakeQuiz({quiz, attemptId} : {quiz: Quiz, attemptId?: st
     if (attemptId) {
       attempt = await client.findAttemptById(attemptId); 
       setAnswers(attempt?.answers ?? {});
-      setSubmitted(!!attempt.submitted);
+      setSubmitted(!!attempt?.submitted);
     };
   };
   useEffect(() => {
