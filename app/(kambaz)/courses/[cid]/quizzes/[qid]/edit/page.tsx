@@ -4,7 +4,7 @@ import { useParams, useRouter} from "next/navigation";
 import QuizDetailsEditor from "./QuizDetailsEditor";
 import { MdBlock } from "react-icons/md";
 import { IoIosCheckmarkCircle, IoMdMore } from "react-icons/io";
-import QuizQuestionsEditor from "./QuizQuestionsEditor";
+import QuizQuestionsEditor from "./AddQuestionEditor";
 import { useEffect, useState } from "react";
 import { totalPoints } from "@/app/(kambaz)/utils/points";
 import { findAllQuizzes, updateQuiz } from "../../client";
